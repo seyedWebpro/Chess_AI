@@ -218,6 +218,73 @@ class NativeMacMouseController(AbstractMouseController):
                     time.sleep(dt)
 
 
+class NativeWindowsMouseController(AbstractMouseController):
+    """
+    Direct Windows user32.dll C-Types Mouse Dispatcher.
+    Zero external dependencies, built into Python standard library.
+    """
+
+    MOUSEEVENTF_LEFTDOWN = 0x0002
+    MOUSEEVENTF_LEFTUP = 0x0004
+    MOUSEEVENTF_RIGHTDOWN = 0x0008
+    MOUSEEVENTF_RIGHTUP = 0x0010
+
+    def __init__(self):
+        self.available = hasattr(ctypes, "windll") and hasattr(ctypes.windll, "user32")
+        self._curr_x = 500.0
+        self._curr_y = 500.0
+
+    def get_position(self) -> Tuple[float, float]:
+        if self.available:
+            class POINT(Structure):
+                _fields_ = [("x", c_int), ("y", c_int)]
+            pt = POINT()
+            ctypes.windll.user32.GetCursorPos(ctypes.byref(pt))
+            return float(pt.x), float(pt.y)
+        return self._curr_x, self._curr_y
+
+    def move_to(self, x: float, y: float) -> None:
+        self._curr_x = float(x)
+        self._curr_y = float(y)
+        if self.available:
+            ctypes.windll.user32.SetCursorPos(int(x), int(y))
+
+    def mouse_down(self, button: str = "left") -> None:
+        if self.available:
+            flag = self.MOUSEEVENTF_LEFTDOWN if button == "left" else self.MOUSEEVENTF_RIGHTDOWN
+            ctypes.windll.user32.mouse_event(flag, 0, 0, 0, 0)
+
+    def mouse_up(self, button: str = "left") -> None:
+        if self.available:
+            flag = self.MOUSEEVENTF_LEFTUP if button == "left" else self.MOUSEEVENTF_RIGHTUP
+            ctypes.windll.user32.mouse_event(flag, 0, 0, 0, 0)
+
+    def click(self, x: Optional[float] = None, y: Optional[float] = None, button: str = "left", duration: float = 0.06) -> None:
+        if x is not None and y is not None:
+            self.move_to(x, y)
+            time.sleep(0.03)
+        self.mouse_down(button)
+        time.sleep(duration)
+        self.mouse_up(button)
+        time.sleep(0.02)
+
+    def execute_trajectory(
+        self,
+        points: List[TrajectoryPoint],
+        is_drag: bool = False,
+        fast_mode: bool = False,
+    ) -> None:
+        if not points:
+            return
+
+        for i, pt in enumerate(points):
+            self.move_to(pt.x, pt.y)
+            if not fast_mode and i > 0:
+                dt = pt.timestamp - points[i - 1].timestamp
+                if dt > 0:
+                    time.sleep(dt)
+
+
 class HumanMouseController:
     """
     High-Level Human-Like Mouse Automation Agent.
@@ -233,15 +300,20 @@ class HumanMouseController:
     ):
         """
         Args:
-            backend: Underlying AbstractMouseController (defaults to NativeMac if available, else Mock).
+            backend: Underlying AbstractMouseController (defaults to NativeMac / NativeWindows if available, else Mock).
             prefer_drag: If True, uses Drag & Drop instead of Click-Click.
             fast_mode: If True, skips actual sleep pauses (for unit tests / benchmarks).
         """
+        import sys
         if backend is not None:
             self.backend = backend
         else:
-            native = NativeMacMouseController()
-            self.backend = native if native.available else MockMouseController(fast_mode=fast_mode)
+            if sys.platform == "win32":
+                win_ctrl = NativeWindowsMouseController()
+                self.backend = win_ctrl if win_ctrl.available else MockMouseController(fast_mode=fast_mode)
+            else:
+                native = NativeMacMouseController()
+                self.backend = native if native.available else MockMouseController(fast_mode=fast_mode)
 
         self.prefer_drag = prefer_drag
         self.fast_mode = fast_mode

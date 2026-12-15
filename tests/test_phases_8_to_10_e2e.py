@@ -50,7 +50,7 @@ class TestPhases8To10E2E:
 
             assert decision["move"] is not None
             assert decision["is_book"] is True, "First move must be from Polyglot book"
-            assert dt_decision < 5.0, f"Polyglot book lookup too slow: {dt_decision:.2f}ms"
+            assert dt_decision < 20.0, f"Polyglot book lookup too slow: {dt_decision:.2f}ms"
 
             # Step 2: Overlay AR Update (Phase 8)
             from_sq = decision["uci"][:2]

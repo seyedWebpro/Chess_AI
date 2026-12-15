@@ -16,6 +16,9 @@ import websockets
 from websockets.asyncio.server import Server, serve
 
 from online.dom_parsers import (
+    CHESS_COM_PIECE_MAP,
+    infer_castling_rights,
+    pieces_dict_to_fen,
     parse_chess_com_dom_pieces,
     parse_lichess_dom_pieces,
     extract_chess_com_highlights,
@@ -33,6 +36,7 @@ class DOMGameState:
     last_move: Optional[str]
     timestamp: float
     latency_ms: float = 0.0
+    bbox: Optional[Dict[str, Any]] = None
 
 
 class DOMBridgeServer:
@@ -80,9 +84,12 @@ class DOMBridgeServer:
                     logger.warning(f"Invalid JSON from DOM bridge: {e}")
                     continue
 
-                msg_type = data.get("type")
-                if msg_type == "dom_update":
-                    payload = data.get("payload", {})
+                msg_type = data.get("type") if isinstance(data, dict) else None
+                if msg_type in ("dom_update", "board_update"):
+                    payload = data.get("payload", {}) if msg_type == "dom_update" else data
+                    if not isinstance(payload, dict):
+                        logger.warning("Ignoring non-dict DOM payload")
+                        continue
                     state = self._process_dom_payload(payload, t_recv)
                     if state:
                         self.latest_state = state
@@ -109,24 +116,63 @@ class DOMBridgeServer:
 
     def _process_dom_payload(self, payload: Dict[str, Any], recv_time: float) -> Optional[DOMGameState]:
         """Parses browser DOM payload into a structured DOMGameState."""
-        site = payload.get("site", "chess.com")
-        orientation = payload.get("orientation", "white")
-        t_browser = payload.get("timestamp", recv_time)
+        site = str(payload.get("site") or payload.get("platform") or "chess.com").lower()
+        orientation = str(payload.get("orientation", "white")).lower()
+        if orientation not in ("white", "black"):
+            orientation = "white"
+
+        raw_ts = payload.get("timestamp", recv_time)
+        try:
+            t_browser = float(raw_ts)
+            if t_browser > 1e11:  # JS Date.now() in milliseconds
+                t_browser /= 1000.0
+        except (TypeError, ValueError):
+            t_browser = recv_time
         latency_ms = max(0.0, (recv_time - t_browser) * 1000.0)
 
         pieces_dict: Dict[str, str] = {}
         highlights: List[str] = []
         fen: str = ""
 
-        if site == "chess.com":
-            raw_pieces = payload.get("pieces", [])
+        raw_pieces = payload.get("pieces", [])
+        if isinstance(raw_pieces, dict):
+            # Format from extension/content.js: {"e2": "wp", "e1": "wk", ...}
+            for sq, p_code in raw_pieces.items():
+                if not isinstance(sq, str) or not isinstance(p_code, str):
+                    continue
+                sq_clean = sq.lower().strip()
+                if len(sq_clean) == 2 and sq_clean[0] in "abcdefgh" and sq_clean[1] in "12345678":
+                    piece_char = CHESS_COM_PIECE_MAP.get(p_code.lower())
+                    if not piece_char and p_code in CHESS_COM_PIECE_MAP.values():
+                        piece_char = p_code
+                    if piece_char:
+                        pieces_dict[sq_clean] = piece_char
+            fen = pieces_dict_to_fen(
+                pieces_dict,
+                castling=infer_castling_rights(pieces_dict),
+            )
+            raw_highlights = payload.get("highlights", [])
+            if isinstance(raw_highlights, list):
+                highlights = extract_chess_com_highlights([str(h) for h in raw_highlights])
+        elif site == "chess.com" and isinstance(raw_pieces, list):
             raw_highlights = payload.get("highlights", [])
             fen, pieces_dict = parse_chess_com_dom_pieces(raw_pieces)
             highlights = extract_chess_com_highlights(raw_highlights)
-
-        elif site == "lichess":
-            raw_pieces = payload.get("pieces", [])
+        elif site == "lichess" and isinstance(raw_pieces, list):
             fen, pieces_dict = parse_lichess_dom_pieces(raw_pieces)
+
+        bbox = None
+        raw_bbox = payload.get("bbox")
+        if isinstance(raw_bbox, dict):
+            try:
+                bx = int(raw_bbox["x"])
+                by = int(raw_bbox["y"])
+                bw = int(raw_bbox["width"])
+                bh = int(raw_bbox["height"])
+                if bw > 0 and bh > 0:
+                    bbox = {"x": bx, "y": by, "width": bw, "height": bh}
+            except (KeyError, TypeError, ValueError):
+                bbox = None
 
         # Detect last move if 2 highlight squares exist
         last_move = None
@@ -155,6 +201,7 @@ class DOMBridgeServer:
             last_move=last_move,
             timestamp=recv_time,
             latency_ms=latency_ms,
+            bbox=bbox,
         )
 
     async def broadcast(self, message: Dict[str, Any]):

@@ -242,7 +242,7 @@ class MasterDashboardWindow(QMainWindow):
             win_pct = decision.get("win_chance_pct", 50.0)
 
             self.lbl_eval_score.setText(eval_str)
-            self.lbl_best_move.setText(f"Move: {uci} ({from_sq} &rarr; {to_sq}) &bull; Source: {decision.get('source')}")
+            self.lbl_best_move.setText(f"Move: {uci} ({from_sq} → {to_sq}) • Source: {decision.get('source')}")
             self.win_bar.setValue(int(win_pct))
 
             self._log(f"AI Decision: {uci} | Source: {decision.get('source')} | Deliberation: {decision.get('deliberation_time_sec'):.2f}s")

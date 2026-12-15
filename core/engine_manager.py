@@ -69,7 +69,7 @@ class EngineManager:
         """Starts the UCI subprocess and applies engine options."""
         logger.info(f"Starting Stockfish engine from: {self.engine_path}")
         try:
-            self.engine = chess.engine.SimpleEngine.popen_uci(self.engine_path)
+            self.engine = chess.engine.SimpleEngine.popen_uci(self.engine_path, timeout=30.0)
             options = {
                 "Threads": self.threads,
                 "Hash": self.hash_size_mb,

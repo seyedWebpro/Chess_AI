@@ -277,12 +277,13 @@ def test_08_playwright_e2e_browser_dom_bridge_integration():
         """
         page.evaluate(script_code)
 
-        # Wait until client connects to Python server
+        # Wait until client connects to Python server AND browser WS onopen has fired
         for _ in range(30):
             if server.client_count > 0:
                 break
             time.sleep(0.05)
 
+        page.wait_for_function("() => window.wsConnected === true", timeout=5000)
         assert server.client_count == 1, "Playwright browser tab should be connected to DOM Bridge."
 
         # Simulate move in DOM: e2 -> e4

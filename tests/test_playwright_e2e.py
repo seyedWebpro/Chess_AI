@@ -69,7 +69,7 @@ def test_dashboard_e2e_playwright():
         # 5. Capture screenshot for audit trail
         screenshot_path = Path(__file__).parent / "fixtures" / "playwright_e2e_audit.png"
         screenshot_path.parent.mkdir(parents=True, exist_ok=True)
-        page.screenshot(path=str(screenshot_path), full_page=True)
+        page.screenshot(path=str(screenshot_path), full_page=True, timeout=60000, animations="disabled")
         assert screenshot_path.exists()
 
         browser.close()
