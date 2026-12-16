@@ -9,13 +9,9 @@ Provides covert audio cues for chess moves without any on-screen visual clues:
 
 from enum import Enum
 from pathlib import Path
-from typing import Optional, Tuple, Dict, Any, List
-import math
-import struct
+from typing import Optional, Any, List
 import wave
-import time
 import threading
-import queue
 import subprocess
 import sys
 import os

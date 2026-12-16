@@ -4,7 +4,6 @@ ArUco auto-detection, and grid coordinate mapping.
 """
 
 import json
-import math
 from pathlib import Path
 from typing import Optional, Tuple, List, Dict, Union
 import cv2

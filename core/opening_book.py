@@ -6,7 +6,6 @@ with 64-bit Zobrist hashing for instant, zero-latency opening play.
 
 from typing import List, Tuple, Optional, Dict
 from pathlib import Path
-import struct
 import random
 import chess
 import chess.polyglot

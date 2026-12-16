@@ -9,9 +9,8 @@ Features:
 
 import time
 import threading
-from typing import Optional, Tuple, Dict, Any, Union
+from typing import Optional, Dict
 import numpy as np
-import cv2
 from loguru import logger
 
 try:

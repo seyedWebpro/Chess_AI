@@ -4,22 +4,19 @@ Integrates all 10 phases of the Chess AI system: Webcam MVP, Screen CV, DOM Brid
 Transparent Overlay, Hybrid Brain (Maia + Polyglot), WindMouse Anti-Cheat Bot, and Persian Voice.
 """
 
-from typing import Optional, Dict, Any, List
-import sys
+from typing import Optional, Dict, Any
 import chess
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
+from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
+    QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QComboBox, QCheckBox, QProgressBar,
-    QTextEdit, QFrame, QSplitter
+    QTextEdit, QFrame
 )
 from PyQt6.QtGui import QFont, QColor, QPalette
-from loguru import logger
 
 from core.hybrid_brain import HybridBrain
 from core.maia_engine import Persona
 from automation.mouse_controller import HumanMouseController, MockMouseController
-from automation.telemetry_validator import TelemetryValidator
 
 
 class MasterDashboardWindow(QMainWindow):

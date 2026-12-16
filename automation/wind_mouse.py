@@ -5,11 +5,10 @@ Brownian wind perturbations, biological overshoot, and physiological micro-tremo
 to completely evade anti-cheat telemetry detection.
 """
 
-from typing import List, Tuple, Optional
+from typing import List
 from dataclasses import dataclass
 import math
 import random
-import time
 import numpy as np
 
 

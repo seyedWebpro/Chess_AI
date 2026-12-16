@@ -5,18 +5,16 @@ win probability, best move, and live engine status in the corner of the screen,
 expanding into an interactive tactical card on hover.
 """
 
-from typing import Optional, Dict, Any, Tuple
-import math
+from typing import Optional
 from PyQt6.QtWidgets import (
-    QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout,
-    QFrame, QPushButton, QGraphicsDropShadowEffect
+    QWidget, QLabel, QHBoxLayout, QVBoxLayout,
+    QPushButton
 )
-from PyQt6.QtCore import Qt, QPoint, QRect, QPropertyAnimation, QEasingCurve, pyqtSignal, QTimer
+from PyQt6.QtCore import Qt, QPoint, pyqtSignal
 from PyQt6.QtGui import (
-    QPainter, QColor, QPen, QBrush, QFont, QLinearGradient,
+    QPainter, QColor, QPen, QFont, QLinearGradient,
     QPainterPath, QMouseEvent, QEnterEvent
 )
-from loguru import logger
 
 
 class MiniPillHUD(QWidget):

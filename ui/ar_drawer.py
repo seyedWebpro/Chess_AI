@@ -8,11 +8,9 @@ Features:
 - Sub-3ms rendering speed on 1080p/720p frames.
 """
 
-from typing import Tuple, List, Optional, Dict, Any, Union
+from typing import Tuple, Optional, Dict, Any
 import cv2
 import numpy as np
-import chess
-from loguru import logger
 from vision.calibrator import BoardCalibrator
 
 

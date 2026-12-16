@@ -4,7 +4,7 @@ Detects when human hands are over the chessboard and locks move detection
 until the hand has completely exited the playing area.
 """
 
-from typing import List, Tuple, Optional
+from typing import List
 import cv2
 import numpy as np
 from loguru import logger

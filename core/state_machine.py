@@ -4,8 +4,7 @@ Coordinates HandTracker, BoardCalibrator, PhysicalBoardDetector, and EngineManag
 """
 
 from enum import Enum
-import time
-from typing import Optional, Dict, Any, Tuple
+from typing import Optional, Dict, Any
 import cv2
 import numpy as np
 import chess

@@ -4,7 +4,7 @@ Direct neural policy prediction for Elo 1100, 1500, and 1900 using the official
 112-plane board encoding and 1858-dimensional policy vocabulary.
 """
 
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 from pathlib import Path
 import numpy as np
 import chess

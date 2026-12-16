@@ -7,12 +7,11 @@ and Native macOS CoreGraphics event dispatching without external dependencies.
 from typing import List, Tuple, Optional, Dict, Any
 from abc import ABC, abstractmethod
 import time
-import math
 import random
 import ctypes
 from ctypes import c_void_p, c_int, c_double, Structure
 
-from automation.wind_mouse import TrajectoryPoint, generate_human_move_path, wind_mouse_trajectory
+from automation.wind_mouse import TrajectoryPoint, generate_human_move_path
 from automation.human_behavior import HumanThinkTimer, GaussianSquareSampler
 
 

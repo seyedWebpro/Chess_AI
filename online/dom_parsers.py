@@ -5,7 +5,6 @@ Transforms DOM element class names, styles, and data attributes into standard FE
 
 from typing import List, Dict, Optional, Tuple, Any
 import re
-from loguru import logger
 
 
 # Chess.com piece code mapping: 'wn' -> 'N', 'bp' -> 'p'

@@ -35,6 +35,9 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-asyncio
 
-      - name: Run Core Test Suite
+      - name: Run Full Core, Security & E2E Test Suite
+        env:
+          QT_QPA_PLATFORM: offscreen
         run: |
-          pytest tests/test_engine.py tests/test_hybrid_brain.py tests/test_concept_coach.py tests/test_automation.py tests/test_board_detector.py -v
+          playwright install chromium
+          pytest tests/test_engine.py tests/test_hybrid_brain.py tests/test_maia_onnx.py tests/test_acl_governor.py tests/test_concept_coach.py tests/test_automation.py tests/test_board_detector.py tests/test_dom_bridge.py tests/test_qa_audit_regression.py tests/test_deep_hardening_phase2.py -v

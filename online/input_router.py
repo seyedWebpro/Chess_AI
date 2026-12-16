@@ -17,7 +17,6 @@ import numpy as np
 
 from online.dom_bridge_server import DOMGameState, ThreadedDOMBridgeServer
 from screen.screen_move_detector import ScreenMoveDetector
-from screen.screen_board_detector import ScreenBoardDetector
 
 
 class InputMode(Enum):

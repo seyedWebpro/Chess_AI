@@ -11,7 +11,7 @@ Features:
 import os
 import sys
 from pathlib import Path
-from typing import Optional, Dict, Any, List, Union
+from typing import Optional, Dict, Any, List
 import chess
 import chess.engine
 from loguru import logger
@@ -49,7 +49,7 @@ class EngineManager:
 
     def _resolve_engine_path(self) -> str:
         """Locates the stockfish binary within project structure or system PATH."""
-        project_root = Path(__file__).resolve().parent.parent
+        project_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
         local_binary = project_root / "bin" / "stockfish"
 
         if local_binary.exists() and os.access(local_binary, os.X_OK):

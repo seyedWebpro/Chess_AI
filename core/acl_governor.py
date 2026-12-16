@@ -5,9 +5,8 @@ steers move selection to strictly maintain human statistical rating profiles (e.
 rendering play completely indistinguishable from real humans to anti-cheat algorithms.
 """
 
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 from enum import Enum
-import random
 import numpy as np
 import chess
 from loguru import logger

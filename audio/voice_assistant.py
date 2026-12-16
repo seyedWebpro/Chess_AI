@@ -17,7 +17,7 @@ import subprocess
 import threading
 import queue
 from pathlib import Path
-from typing import Optional, Dict, Any, List, Union
+from typing import Optional, Dict, Any, Union
 import chess
 from loguru import logger
 

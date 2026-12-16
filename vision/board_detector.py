@@ -4,7 +4,7 @@ Combines Structural Similarity Index (SSIM), LAB color-space separation,
 and python-chess legal move correlation to achieve 100% legal, shadow-proof move tracking.
 """
 
-from typing import Dict, List, Tuple, Optional, Any
+from typing import Dict, Tuple, Optional, Any
 import cv2
 import numpy as np
 from skimage.metrics import structural_similarity as ssim

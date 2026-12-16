@@ -7,8 +7,6 @@ Compiles Chess AI into standalone distributions:
 """
 
 import sys
-import os
-import shutil
 import subprocess
 import argparse
 from pathlib import Path

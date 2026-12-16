@@ -4,9 +4,8 @@ Simulates human cognitive delays (log-normal reaction time), opening book memory
 and 2D Gaussian spatial dispersion on chess board squares to evade anti-cheat heuristics.
 """
 
-from typing import Tuple, Optional
+from typing import Tuple
 import math
-import random
 import numpy as np
 
 

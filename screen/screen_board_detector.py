@@ -3,10 +3,9 @@ ScreenBoardDetector: Automatic board localization, theme identification,
 and orientation detection on digital screens (Chess.com / Lichess).
 """
 
-from typing import Optional, Tuple, Dict, Any, List
+from typing import Optional, Tuple
 import numpy as np
 import cv2
-import chess
 from loguru import logger
 
 

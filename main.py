@@ -25,18 +25,14 @@ import chess
 from core.engine_manager import EngineManager
 from vision.calibrator import BoardCalibrator
 from vision.board_detector import PhysicalBoardDetector
-from core.state_machine import GameStateManager, GameStatus
 from ui.ar_drawer import ARDrawer
 from audio.voice_assistant import VoiceAssistant
 from screen.screen_board_detector import ScreenBoardDetector
 from screen.screen_move_detector import ScreenMoveDetector
 from online.input_router import InputRouter, InputMode
-from ui.overlay_window import TransparentOverlayWindow
 from automation.wind_mouse import generate_human_move_path
-from automation.mouse_controller import HumanMouseController, MockMouseController
 from automation.telemetry_validator import TelemetryValidator
-from core.opening_book import PolyglotBookManager
-from core.maia_engine import MaiaEngine, Persona
+from core.maia_engine import Persona
 from core.hybrid_brain import HybridBrain
 from ui.master_dashboard import MasterDashboardWindow
 
@@ -194,7 +190,7 @@ def run_comprehensive_10_phase_audit():
     print("\n" + "=" * 70)
     print("🤫  PHASE 13: STEALTH EARPHONE WHISPER & ACOUSTIC EARCONS")
     print("=" * 70)
-    from audio.stealth_audio import EarconSynthesizer, StealthAudioController, StealthMode
+    from audio.stealth_audio import StealthAudioController, StealthMode
     stealth = StealthAudioController(mode=StealthMode.EARCON_CLICKS, mock_playback=True)
     wav_d4 = stealth.synthesizer.synthesize_square_earcon("d4")
     print(f"• Acoustic Earcon Synthesized: {wav_d4.name} (File 'd' ticks + Rank 4 chimes)")

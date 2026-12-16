@@ -145,7 +145,7 @@
         if (!board) return;
 
         [fromSq, toSq].forEach((sq, idx) => {
-            if (!sq) return;
+            if (!sq || !/^[a-h][1-8]$/i.test(sq)) return;
             const highlight = document.createElement('div');
             highlight.className = 'cai-highlight';
             highlight.style.cssText = `

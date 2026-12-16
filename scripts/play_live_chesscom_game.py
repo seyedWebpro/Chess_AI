@@ -14,7 +14,6 @@ from pathlib import Path
 import chess
 import chess.pgn
 from datetime import datetime
-from loguru import logger
 
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

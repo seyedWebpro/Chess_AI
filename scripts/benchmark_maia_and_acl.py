@@ -13,13 +13,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent.resolve()))
 import chess
 import numpy as np
 from tabulate import tabulate
-from loguru import logger
 
 from core.engine_manager import EngineManager
 from core.maia_engine import MaiaEngine, Persona
 from core.maia_onnx import MaiaOnnxEngine
 from core.acl_governor import ACLGovernor
-from core.hybrid_brain import HybridBrain
 
 
 def benchmark_maia_latency_and_distribution():

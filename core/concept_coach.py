@@ -5,9 +5,8 @@ explaining the strategic "WHY" behind every move (Pins, Forks, Skewers, Discover
 Center Control, Outposts, King Safety, Pawn Breaks, and Tactical Threats).
 """
 
-from typing import Dict, Any, List, Optional, Tuple, Set
+from typing import Dict, Any, List, Optional, Tuple
 import chess
-from loguru import logger
 
 
 # Persian piece terminology

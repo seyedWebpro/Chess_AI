@@ -6,8 +6,8 @@ online chessboards (Chess.com, Lichess) without intercepting mouse clicks.
 
 from typing import Optional, Tuple, Dict, Any, List
 import math
-from PyQt6.QtWidgets import QWidget, QApplication
-from PyQt6.QtCore import Qt, QPointF, QRectF, QTimer
+from PyQt6.QtWidgets import QWidget
+from PyQt6.QtCore import Qt, QPointF, QRectF
 from PyQt6.QtGui import (
     QPainter,
     QColor,

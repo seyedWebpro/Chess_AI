@@ -8,7 +8,7 @@ Features:
 - Re-trigger protection: Only confirms new moves.
 """
 
-from typing import Optional, Tuple, Dict, Any, List
+from typing import Optional, Tuple, Dict, List
 import numpy as np
 import cv2
 import chess

@@ -4,10 +4,9 @@ Simulates human psychological chess behavior across Elo 1100, 1500, 1900, and Go
 using Boltzmann Softmax policy distributions, cognitive heuristics, and ONNX runtime support.
 """
 
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, Optional
 from enum import Enum
 from pathlib import Path
-import math
 import random
 import numpy as np
 import chess

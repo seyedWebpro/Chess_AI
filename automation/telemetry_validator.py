@@ -5,7 +5,7 @@ Curvature straightness ratio, Fitts's Law velocity bell curve, 2D Gaussian dispe
 and micro-tremor entropy to guarantee 100% human-like telemetry.
 """
 
-from typing import List, Tuple, Dict, Any, Optional
+from typing import List, Tuple, Dict, Any
 import math
 import numpy as np
 from scipy import stats

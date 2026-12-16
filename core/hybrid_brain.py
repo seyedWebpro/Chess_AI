@@ -12,7 +12,7 @@ from loguru import logger
 from core.engine_manager import EngineManager
 from core.opening_book import PolyglotBookManager
 from core.maia_engine import MaiaEngine, Persona, PERSONA_PROFILES
-from core.acl_governor import ACLGovernor, GovernorState
+from core.acl_governor import ACLGovernor
 from automation.human_behavior import HumanThinkTimer
 
 

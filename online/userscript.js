@@ -146,6 +146,9 @@
         }
 
         if (data && ws && ws.readyState === WebSocket.OPEN) {
+            const stateKey = JSON.stringify(data.pieces) + '|' + data.orientation;
+            if (stateKey === lastSentFen) return;
+            lastSentFen = stateKey;
             ws.send(JSON.stringify({
                 type: 'dom_update',
                 payload: data
@@ -175,30 +178,34 @@
     function renderBestMoveHint(data) {
         log('Best move received from AI:', data.san, '(' + data.from + ' -> ' + data.to + ') | Eval:', data.eval);
 
-        // Update or create in-browser HUD
+        // Update or create in-browser HUD (using textContent to prevent XSS)
         let hud = document.getElementById('chess-ai-hud');
         if (!hud) {
             hud = document.createElement('div');
             hud.id = 'chess-ai-hud';
             hud.style = 'position:fixed;top:18px;right:24px;z-index:999999;background:rgba(15,23,42,0.95);color:#38bdf8;padding:10px 18px;border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.6);border:1px solid rgba(56,189,248,0.5);display:flex;gap:14px;align-items:center;pointer-events:none;backdrop-filter:blur(10px);transition:all 0.2s ease;';
+            hud.innerHTML = `
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:18px;">♟️</span>
+                    <span style="color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">AI Move:</span>
+                    <strong id="cai-us-move" style="color:#4ade80;font-size:16px;"></strong>
+                </div>
+                <div style="width:1px;height:16px;background:rgba(255,255,255,0.15);"></div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Eval:</span>
+                    <strong id="cai-us-eval" style="color:#facc15;font-size:15px;"></strong>
+                </div>
+                <div style="width:1px;height:16px;background:rgba(255,255,255,0.15);"></div>
+                <div id="cai-us-persona" style="font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.12);padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);"></div>
+            `;
             document.body.appendChild(hud);
         }
-        hud.innerHTML = `
-            <div style="display:flex;align-items:center;gap:6px;">
-                <span style="font-size:18px;">♟️</span>
-                <span style="color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">AI Move:</span>
-                <strong style="color:#4ade80;font-size:16px;">${data.san || (data.from + ' → ' + data.to)}</strong>
-            </div>
-            <div style="width:1px;height:16px;background:rgba(255,255,255,0.15);"></div>
-            <div style="display:flex;align-items:center;gap:6px;">
-                <span style="color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;">Eval:</span>
-                <strong style="color:#facc15;font-size:15px;">${data.eval || '0.00'}</strong>
-            </div>
-            <div style="width:1px;height:16px;background:rgba(255,255,255,0.15);"></div>
-            <div style="font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.12);padding:2px 8px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);">
-                ${data.persona || 'Stockfish 19'}
-            </div>
-        `;
+        const moveEl = document.getElementById('cai-us-move');
+        const evalEl = document.getElementById('cai-us-eval');
+        const personaEl = document.getElementById('cai-us-persona');
+        if (moveEl) moveEl.textContent = data.san || (data.from + ' → ' + data.to);
+        if (evalEl) evalEl.textContent = data.eval || '0.00';
+        if (personaEl) personaEl.textContent = data.persona || 'Stockfish 19';
 
         applySquareHighlight(data.from, data.to);
     }
@@ -209,6 +216,8 @@
         });
 
         if (!fromSq || !toSq) return;
+        const sqRegex = /^[a-h][1-8]$/;
+        if (!sqRegex.test(fromSq) || !sqRegex.test(toSq)) return;
 
         if (!document.getElementById('chess-ai-styles')) {
             const style = document.createElement('style');

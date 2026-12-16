@@ -10,7 +10,6 @@ import asyncio
 import json
 import time
 import threading
-import chess
 from loguru import logger
 import websockets
 from websockets.asyncio.server import Server, serve

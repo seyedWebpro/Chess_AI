@@ -18,14 +18,12 @@ from pathlib import Path
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any
 import chess
 import chess.pgn
-from loguru import logger
 
-from core.engine_manager import EngineManager
-from core.opening_book import PolyglotBookManager, STANDARD_OPENINGS
-from core.maia_engine import MaiaEngine, Persona
+from core.opening_book import STANDARD_OPENINGS
+from core.maia_engine import Persona
 from core.hybrid_brain import HybridBrain
 
 
